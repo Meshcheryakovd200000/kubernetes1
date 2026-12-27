@@ -1,0 +1,20 @@
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: data-init
+spec:
+  template:
+    metadata:
+      labels:
+        app: data-init
+    spec:
+      restartPolicy: Always
+      containers:
+        - name: init
+          image: curlimages/curl:8.6.0
+          args:
+            - "-sS"
+            - "-X"
+            - "POST"
+            - "http://backend/init"
+
